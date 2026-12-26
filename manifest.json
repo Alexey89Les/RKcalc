@@ -1,0 +1,43 @@
+{
+  "name": "РК Калькулятор экспозиции",
+  "short_name": "РК Calc",
+  "description": "Профессиональный калькулятор рентгеновской экспозиции для дефектоскопистов. Расчёт по ГОСТ, офлайн-работа.",
+  "lang": "ru-RU",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0a0e14",
+  "background_color": "#0a0e14",
+  "categories": ["productivity", "utilities", "engineering"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzBhMGUxNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYzEwNyIgc3Ryb2tlLXdpZHRoPSIyNCI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxNDAiLz48cGF0aCBkPSJNMjU2IDExNnY4ME0yNTYgMzE2djgwTTExNiAyNTZoODBNMzE2IDI1Nmg4MCIvPjwvZz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI0IiBmaWxsPSIjZmZjMTA3Ii8+PC9zdmc+",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0iIzBhMGUxNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYzEwNyIgc3Ryb2tlLXdpZHRoPSI4Ij48Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI1NCIvPjxwYXRoIGQ9Ik05NiA0MnYzME05NiAxMjB2MzBNNDIgOTZoMzBNMTIwIDk2aDMwIi8+PC9nPjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9IjkiIGZpbGw9IiNmZmMxMDciLz48L3N2Zz4=",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Новый расчёт",
+      "short_name": "Расчёт",
+      "description": "Открыть калькулятор с формой ввода",
+      "url": "./index.html#calc"
+    },
+    {
+      "name": "Калибровка",
+      "short_name": "Калибровка",
+      "description": "Калибровка по факту",
+      "url": "./index.html#calibrate"
+    }
+  ]
+}
