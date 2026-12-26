@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Профессиональный калькулятор рентгеновской экспозиции для дефектоскопистов (РК). Расчёт по ГОСТ, офлайн-работа.">
+
+  <!-- PWA / iOS -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="РК Calc">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0iIzBhMGUxNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYzEwNyIgc3Ryb2tlLXdpZHRoPSI4Ij48Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI1NCIvPjxwYXRoIGQ9Ik05NiA0MnYzME05NiAxMjB2MzBNNDIgOTZoMzBNMTIwIDk2aDMwIi8+PC9nPjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9IjkiIGZpbGw9IiNmZmMxMDciLz48L3N2Zz4=">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0iIzBhMGUxNCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYzEwNyIgc3Ryb2tlLXdpZHRoPSI4Ij48Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI1NCIvPjxwYXRoIGQ9Ik05NiA0MnYzME05NiAxMjB2MzBNNDIgOTZoMzBNMTIwIDk2aDMwIi8+PC9nPjxjaXJjbGUgY3g9Ijk2IiBjeT0iOTYiIHI9IjkiIGZpbGw9IiNmZmMxMDciLz48L3N2Zz4=">
+
+  <link rel="stylesheet" href="style.css">
+  <title>РК Калькулятор экспозиции</title>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">☢</span>
+      <span class="brand-text">РК Калькулятор</span>
+    </div>
+    <div class="header-actions">
+      <button id="btn-install" class="btn-install hidden" type="button" title="Установить приложение">
+        📲 Установить
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <main class="app-main" id="main">
+
+    <!-- ─── 1. СТАНДАРТ / ПРОЕКТ ─── -->
+    <section class="card" id="sec-gost">
+      <h2 class="card-title"><span class="num">1</span> Стандарт / Проект</h2>
+
+      <div class="field">
+        <label for="gost-select">Нормативный документ</label>
+        <select id="gost-select" class="input"></select>
+        <div id="gost-hint" class="hint"></div>
+      </div>
+
+      <div class="field" id="field-pipe-category">
+        <label for="pipe-category">Категория трубопровода</label>
+        <select id="pipe-category" class="input">
+          <option value="1-2">I–II категория (2 класс чувств.)</option>
+          <option value="3-5">III–V категория (3 класс чувств.)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="defect-class">Класс дефектности (ГОСТ 23055-78)</label>
+        <select id="defect-class" class="input">
+          <option value="1">1 — особо повышенный</option>
+          <option value="2" selected>2 — повышенный</option>
+          <option value="3">3 — высокий</option>
+          <option value="4">4 — средний</option>
+          <option value="5">5 — низкий</option>
+          <option value="6">6 — особо низкий</option>
+          <option value="7">7 — без нормы</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- ─── 2. ОБЪЕКТ КОНТРОЛЯ ─── -->
+    <section class="card" id="sec-object">
+      <h2 class="card-title"><span class="num">2</span> Объект контроля</h2>
+
+      <div class="field">
+        <label for="object-type">Тип объекта</label>
+        <select id="object-type" class="input">
+          <option value="weld">Сварной шов (стыковой)</option>
+          <option value="tank">Резервуар (РВС)</option>
+          <option value="pipe">Трубопровод</option>
+          <option value="plate">Плита / лист</option>
+          <option value="casting">Отливка</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="thickness-s">Толщина стенки S, мм</label>
+        <input id="thickness-s" class="input" type="number" inputmode="decimal"
+               min="0.5" max="200" step="0.1" value="8">
+      </div>
+
+      <div class="field">
+        <label for="weld-reinforcement">Усиление шва, мм (справочно)</label>
+        <input id="weld-reinforcement" class="input" type="number" inputmode="decimal"
+               min="0" max="20" step="0.1" value="2">
+      </div>
+
+      <div class="field">
+        <label for="root-penetration">Проплав корня, мм (справочно)</label>
+        <input id="root-penetration" class="input" type="number" inputmode="decimal"
+               min="0" max="10" step="0.1" value="1">
+      </div>
+
+      <div class="field">
+        <label for="pipe-diameter">Наружный диаметр D<sub>н</sub>, мм <span class="muted">(для труб)</span></label>
+        <input id="pipe-diameter" class="input" type="number" inputmode="decimal"
+               min="10" max="5000" step="1" value="159">
+      </div>
+
+      <div class="readout">
+        <span class="readout-label">Радиационная толщина H:</span>
+        <span class="readout-value" id="readout-H">—</span>
+        <span class="readout-unit">мм</span>
+      </div>
+    </section>
+
+    <!-- ─── 3. АППАРАТ ─── -->
+    <section class="card" id="sec-apparatus">
+      <h2 class="card-title"><span class="num">3</span> Рентгеновский аппарат</h2>
+
+      <div class="field">
+        <label for="apparatus-select">Аппарат</label>
+        <select id="apparatus-select" class="input"></select>
+      </div>
+
+      <div class="field-row">
+        <button id="btn-add-apparatus" class="btn btn-secondary" type="button">
+          + Добавить свой аппарат
+        </button>
+        <button id="btn-export-apparatus" class="btn btn-ghost" type="button" title="Экспорт своих аппаратов в JSON">
+          ⬇ Экспорт JSON
+        </button>
+      </div>
+
+      <div id="apparatus-info" class="apparatus-info"></div>
+    </section>
+
+    <!-- ─── 4. РЕЖИМ ПРОСВЕЧИВАНИЯ ─── -->
+    <section class="card" id="sec-mode">
+      <h2 class="card-title"><span class="num">4</span> Режим просвечивания</h2>
+
+      <div class="field">
+        <label for="kv-range">Напряжение U, кВ <span class="muted" id="kv-limits"></span></label>
+        <div class="range-row">
+          <input id="kv-range" class="input range" type="range" min="60" max="400" step="5" value="200">
+          <output id="kv-value" class="range-output">200 кВ</output>
+        </div>
+      </div>
+
+      <div class="field" id="field-ma">
+        <label for="ma-range">Ток I, мА <span class="muted" id="ma-limits"></span></label>
+        <div class="range-row">
+          <input id="ma-range" class="input range" type="range" min="0.1" max="5" step="0.05" value="5">
+          <output id="ma-value" class="range-output">5.0 мА</output>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="scheme-select">Схема просвечивания</label>
+        <select id="scheme-select" class="input">
+          <option value="through_one_wall">Через 1 стенку</option>
+          <option value="through_two_walls_ellipse">Через 2 стенки на эллипс</option>
+          <option value="through_two_walls_one">Через 2 стенки на одну</option>
+          <option value="panoramic">Панорамно</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="focus-distance">Фокусное расстояние F, мм</label>
+        <input id="focus-distance" class="input" type="number" inputmode="decimal"
+               min="100" max="5000" step="10" value="600">
+        <div class="hint">Измеряется рулеткой от торца аппарата; вылет фокуса будет учтён автоматически.</div>
+      </div>
+
+      <div class="readout" id="readout-geometry">
+        <span class="readout-label">Проверка геометрии (U<sub>g</sub>):</span>
+        <span class="readout-value" id="readout-ug">—</span>
+        <span class="readout-unit">мм</span>
+      </div>
+      <div id="geometry-warning" class="warning hidden"></div>
+    </section>
+
+    <!-- ─── 5. ПЛЁНКА И ЭКРАНЫ ─── -->
+    <section class="card" id="sec-film">
+      <h2 class="card-title"><span class="num">5</span> Плёнка и экраны</h2>
+
+      <div class="field">
+        <label for="film-type">Марка плёнки</label>
+        <select id="film-type" class="input"></select>
+      </div>
+
+      <div class="field">
+        <label for="film-format">Формат плёнки</label>
+        <select id="film-format" class="input"></select>
+      </div>
+
+      <div class="field">
+        <label for="screen-type">Усиливающие экраны</label>
+        <select id="screen-type" class="input"></select>
+      </div>
+
+      <div class="field">
+        <label for="target-density">Целевая оптическая плотность D</label>
+        <div class="range-row">
+          <input id="target-density" class="input range" type="range" min="1.5" max="3.5" step="0.05" value="2.2">
+          <output id="density-value" class="range-output">D = 2.20</output>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 6. УСЛОВИЯ НА ОБЪЕКТЕ ─── -->
+    <section class="card" id="sec-conditions">
+      <h2 class="card-title"><span class="num">6</span> Условия на объекте</h2>
+
+      <div class="field">
+        <label for="temp-developer">Температура проявителя, °C <span class="muted">(база 20 °C)</span></label>
+        <input id="temp-developer" class="input" type="number" inputmode="decimal"
+               min="10" max="30" step="0.5" value="20">
+      </div>
+
+      <div class="field">
+        <label for="tube-wear">Износ трубки / просадка АКБ</label>
+        <div class="range-row">
+          <input id="tube-wear" class="input range" type="range" min="-20" max="50" step="1" value="0">
+          <output id="wear-value" class="range-output">0%</output>
+        </div>
+        <div class="hint">Отрицательное значение — «бодрая» трубка, положительное — износ (увеличивает экспозицию).</div>
+      </div>
+
+      <div class="field">
+        <label for="exposure-count">Количество снимков в серии</label>
+        <input id="exposure-count" class="input" type="number" inputmode="numeric"
+               min="1" max="100" step="1" value="1">
+        <div class="hint">Используется для контроля режима работы аппарата (duty cycle).</div>
+      </div>
+    </section>
+
+    <!-- ─── 7. ДЕЙСТВИЯ ─── -->
+    <section class="card" id="sec-actions">
+      <button id="btn-calc" class="btn btn-primary btn-xl" type="button">
+        ⚡ РАССЧИТАТЬ ЭКСПОЗИЦИЮ
+      </button>
+      <button id="btn-calibrate" class="btn btn-secondary btn-block" type="button">
+        🎯 Калибровка по факту
+      </button>
+    </section>
+
+    <!-- ─── РЕЗУЛЬТАТ ─── -->
+    <section class="card result hidden" id="result-section">
+      <h2 class="card-title"><span class="num">✓</span> Результат расчёта</h2>
+
+      <div class="result-hero">
+        <div class="result-time" id="result-time">—</div>
+        <div class="result-time-unit" id="result-time-unit">секунд</div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-label">Время экспозиции</div>
+          <div class="result-value" id="result-time-human">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Импульсов (для импульсных)</div>
+          <div class="result-value" id="result-pulses">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Эталон чувствительности</div>
+          <div class="result-value" id="result-iqi">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Класс чувствительности</div>
+          <div class="result-value" id="result-class">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Радиационная толщина H</div>
+          <div class="result-value" id="result-H">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Минимальное F<sub>min</sub></div>
+          <div class="result-value" id="result-fmin">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Геометрическая нерезкость U<sub>g</sub></div>
+          <div class="result-value" id="result-ug">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Целевая плотность D</div>
+          <div class="result-value" id="result-density">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Пауза на охлаждение</div>
+          <div class="result-value" id="result-pause">—</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">Поправочный коэффициент</div>
+          <div class="result-value" id="result-calib">—</div>
+        </div>
+      </div>
+
+      <div id="result-warnings" class="result-warnings"></div>
+
+      <!-- Справочник ГОСТ 23055-78 -->
+      <div class="result-section-block" id="result-gost23055">
+        <h3 class="result-subtitle">Допустимые дефекты (ГОСТ 23055-78)</h3>
+        <div id="gost23055-table" class="mini-table"></div>
+      </div>
+
+      <!-- Памятка по плёнке / расходу -->
+      <div class="result-section-block" id="result-consumption">
+        <h3 class="result-subtitle">Расход плёнки</h3>
+        <div id="consumption-info" class="consumption"></div>
+      </div>
+
+      <button id="btn-copy-result" class="btn btn-ghost btn-block" type="button">
+        📋 Скопировать результат
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="app-footer">
+    <span class="footer-status">
+      <span id="conn-dot" class="dot dot-online">●</span>
+      <span id="conn-status">Онлайн</span>
+    </span>
+    <span class="footer-sep">·</span>
+    <span id="version-info">v1.0.0</span>
+    <span class="footer-sep">·</span>
+    <span class="footer-note">Расчёт справочный</span>
+  </footer>
+
+</div>
+
+<!-- ═══════════════ МОДАЛ: ДОБАВИТЬ АППАРАТ ═══════════════ -->
+<div id="modal-add-apparatus" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-add-title">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-add-title">Добавить свой аппарат</h3>
+      <button class="modal-close" data-close="modal-add-apparatus" type="button" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="field">
+        <label for="new-name">Название *</label>
+        <input id="new-name" class="input" type="text" placeholder="Например, Арина-5">
+      </div>
+
+      <div class="field">
+        <label for="new-type">Тип *</label>
+        <select id="new-type" class="input">
+          <option value="pulse">Импульсный (pulse)</option>
+          <option value="dc">Постоянный потенциал (dc)</option>
+          <option value="ac_halfwave">Полупериодный (ac_halfwave)</option>
+        </select>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <label for="new-kv-max">U<sub>max</sub>, кВ *</label>
+          <input id="new-kv-max" class="input" type="number" step="5" value="300">
+        </div>
+        <div class="field">
+          <label for="new-focus">Фокус d, мм *</label>
+          <input id="new-focus" class="input" type="number" step="0.1" value="2.0">
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <label for="new-offset">Вылет фокуса, мм *</label>
+          <input id="new-offset" class="input" type="number" step="1" value="70">
+        </div>
+        <div class="field">
+          <label for="new-hvl">HVL стали, мм *</label>
+          <input id="new-hvl" class="input" type="number" step="0.1" value="2.5">
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <label for="new-ref-dose">Опорная доза за 90 с @500 мм, мР *</label>
+          <input id="new-ref-dose" class="input" type="number" step="1" value="200">
+        </div>
+        <div class="field">
+          <label for="new-duty">Duty cycle, мин/час</label>
+          <input id="new-duty" class="input" type="number" step="1" value="30">
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <label for="new-ma-max">I<sub>max</sub>, мА</label>
+          <input id="new-ma-max" class="input" type="number" step="0.1" value="5">
+        </div>
+        <div class="field">
+          <label for="new-power">P<sub>max</sub>, Вт</label>
+          <input id="new-power" class="input" type="number" step="10" value="400">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="new-notes">Примечание</label>
+        <input id="new-notes" class="input" type="text" placeholder="Необязательно">
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="modal-add-apparatus" type="button">Отмена</button>
+      <button id="btn-save-apparatus" class="btn btn-primary" type="button">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ МОДАЛ: КАЛИБРОВКА ПО ФАКТУ ═══════════════ -->
+<div id="modal-calibrate" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-cal-title">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-cal-title">🎯 Калибровка по факту</h3>
+      <button class="modal-close" data-close="modal-calibrate" type="button" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <p class="modal-hint">
+        Введите параметры реально выполненного снимка. Калькулятор вычислит индивидуальный
+        поправочный коэффициент для аппарата и партии плёнки и будет применять его
+        ко всем дальнейшим расчётам.
+      </p>
+
+      <div class="field">
+        <label for="cal-apparatus">Аппарат</label>
+        <select id="cal-apparatus" class="input"></select>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <label for="cal-thickness">Толщина H, мм</label>
+          <input id="cal-thickness" class="input" type="number" step="0.1" value="8">
+        </div>
+        <div class="field">
+          <label for="cal-distance">Фокусное расстояние F, мм</label>
+          <input id="cal-distance" class="input" type="number" step="10" value="600">
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <label for="cal-kv">U, кВ</label>
+          <input id="cal-kv" class="input" type="number" step="5" value="200">
+        </div>
+        <div class="field">
+          <label for="cal-ma">I, мА</label>
+          <input id="cal-ma" class="input" type="number" step="0.05" value="5">
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field">
+          <label for="cal-time-fact">Фактическое время, с</label>
+          <input id="cal-time-fact" class="input" type="number" step="1" value="60">
+        </div>
+        <div class="field">
+          <label for="cal-density-fact">Полученная D<sub>факт</sub></label>
+          <input id="cal-density-fact" class="input" type="number" step="0.05" value="2.2">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cal-target-density">Целевая D<sub>цель</sub></label>
+        <input id="cal-target-density" class="input" type="number" step="0.05" value="2.2">
+      </div>
+
+      <div class="readout">
+        <span class="readout-label">Рассчитанный коэффициент:</span>
+        <span class="readout-value" id="cal-result-coeff">—</span>
+      </div>
+
+      <div id="cal-message" class="hint"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="modal-calibrate" type="button">Закрыть</button>
+      <button id="btn-calc-calibration" class="btn btn-secondary" type="button">Рассчитать</button>
+      <button id="btn-save-calibration" class="btn btn-primary" type="button">Применить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TOAST ═══════════════ -->
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
